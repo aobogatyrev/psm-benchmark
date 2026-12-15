@@ -17,5 +17,3 @@ results/tables/
 results/figures/
 results/final_x4/
 *.log
-data/acic2016/sims/
-data/acic2016/*.csv.gz

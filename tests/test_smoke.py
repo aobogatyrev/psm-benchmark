@@ -83,15 +83,3 @@ def test_diagnostics_are_outcome_free_and_sane():
     # permuting the outcome must not change anything
     df2 = df.copy(); df2[spec.outcome] = np.random.default_rng(0).permutation(df2[spec.outcome].values)
     assert diagnose(df2, spec) == d
-
-
-def test_acic2016_loader_if_exported():
-    """ACIC 2016 files exist only after `Rscript data/acic2016/export_acic2016.R`; skip otherwise."""
-    import pytest
-    from psmbench.data import DATA_DIR
-    if not (DATA_DIR / "acic2016" / "sims" / "s01_r001.csv.gz").exists():
-        pytest.skip("ACIC 2016 not exported")
-    df, spec = load_dataset("acic2016", setting=1, rep=1)
-    assert len(df) == 4802 and df["treat"].sum() == 858
-    assert abs(spec.true_att - 2.7219) < 1e-3          # mean(mu1 - mu0 | z = 1), setting 1 rep 1
-    assert set(spec.covariates) <= set(df.columns) and "y" not in spec.covariates

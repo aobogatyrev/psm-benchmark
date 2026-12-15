@@ -1,9 +1,0 @@
-setting,model.trt,root.trt,overlap.trt,model.rsp,alignment,te.hetero,n_treated,n_control,ratio_n1_n0,mean_abs_smd_before,max_abs_smd_before,frac_treated_outside_support,frac_control_e_lt_001,frac_treated_e_gt_099,overlap_coef,bhattacharyya,ess_control_ipw,ess_control_ipw_rel,ess_control_per_treated,max_control_weight_share,auc_lr,true_att,overlap_tercile,trt_type,stratum
-1,linear,0.3500,one-term,linear,0.7500,high,858,3944,0.2175,0.0826,1.1178,0.0000,0.0066,0.0000,0.4731,0.2836,1107.5678,0.2808,1.2909,0.0078,0.7984,2.7219,low,linear,low/linear
-13,linear,0.6500,one-term,exponential,0.7500,high,2663,2139,1.2450,0.0526,0.3880,0.0000,0.0000,0.0000,0.7335,0.0601,1412.5804,0.6604,0.5304,0.0046,0.6627,3.4540,low,linear,low/linear
-16,polynomial,0.6500,one-term,exponential,0.0000,high,2551,2251,1.1333,0.0448,0.3832,0.0000,0.0000,0.0000,0.7308,0.0690,1228.3526,0.5457,0.4815,0.0091,0.6742,4.0178,low,nonlinear,low/nonlinear
-55,step,0.3500,full,step,0.2500,med,1826,2976,0.6136,0.0436,0.4019,0.0000,0.0000,0.0000,0.8019,0.0415,2320.6668,0.7798,1.2709,0.0016,0.6383,4.2636,mid,nonlinear,mid/nonlinear
-60,step,0.3500,full,exponential,0.2500,high,1911,2891,0.6610,0.0445,0.4443,0.0021,0.0000,0.0000,0.7714,0.0565,1999.8938,0.6918,1.0465,0.0032,0.6594,3.0868,mid,nonlinear,mid/nonlinear
-63,step,0.6500,one-term,step,0.2500,med,2937,1865,1.5748,0.0273,0.1873,0.0010,0.0000,0.0000,0.8345,0.0255,1587.5338,0.8512,0.5405,0.0022,0.6093,3.1541,high,nonlinear,high/nonlinear
-64,step,0.6500,one-term,step,0.2500,high,2569,2233,1.1505,0.0739,0.5244,0.0008,0.0000,0.0000,0.6894,0.1077,1276.9120,0.5718,0.4970,0.0036,0.6978,3.4229,low,nonlinear,low/nonlinear
-65,step,0.6500,one-term,step,0.7500,med,2837,1965,1.4438,0.0331,0.2072,0.0007,0.0000,0.0000,0.8412,0.0311,1650.4893,0.8399,0.5818,0.0022,0.6067,5.7775,high,nonlinear,high/nonlinear
