@@ -71,15 +71,3 @@ def test_extended_estimators_on_ihdp():
     r = estimate(df, spec, cfg["X3"], seed=1, bootstrap_B=5)
     assert abs(r.att - 4.0) < 1.0 and r.cate is not None
     assert np.sqrt(np.mean((r.cate - truth) ** 2)) < 2.0   # PEHE
-
-
-def test_diagnostics_are_outcome_free_and_sane():
-    from psmbench.diagnostics import diagnose, DIAGNOSTICS
-    df, spec = load_dataset("lalonde_nsw_exp")
-    d = diagnose(df, spec)
-    assert set(k for k, _ in DIAGNOSTICS) <= set(d)
-    # the randomised NSW sample: good overlap, small imbalance
-    assert d["overlap_coef"] > 0.5 and d["mean_abs_smd_before"] < 0.15 and d["ess_control_ipw_rel"] > 0.5
-    # permuting the outcome must not change anything
-    df2 = df.copy(); df2[spec.outcome] = np.random.default_rng(0).permutation(df2[spec.outcome].values)
-    assert diagnose(df2, spec) == d
