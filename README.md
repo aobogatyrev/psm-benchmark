@@ -50,10 +50,12 @@ psm-benchmark/
     balance.py            SMD before/after (pooled pre-balancing SD in the denominator), ESS
     extended.py           X1 DML-IRM (doubleml), X2 cross-fitted AIPW, X3 X-learner, X4 causal forest (econml)
     configs.py            CORE (M0–M14, M1+), EXTENDED (X1–X4), SENSITIVITY (S-*)
+    diagnostics.py        outcome-free diagnostics of overlap and balance (support, ESS after IPW, overlap coefficient, …)
   run_experiment.py       CLI → results/<out>/runs.csv (+ balance.csv)
   run_full.sh             the full protocol of the article as resumable steps
   make_tables.py          T1–T5 (CSV + Markdown) from runs.csv / balance.csv
   make_figures.py         F1–F5 (PNG + PDF); English labels by default, --lang uk for Ukrainian
+  make_diagnostics.py     T6: pre-estimation overlap/balance diagnostics per dataset (psmbench/diagnostics.py)
   tests/test_smoke.py
   results/final/          runs.csv, balance.csv, tables/, figures/ (en), figures_uk/ (uk)
 ```

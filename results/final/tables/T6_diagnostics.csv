@@ -1,0 +1,16 @@
+diagnostic,description,lalonde_dw_psid,lalonde_dw_cps,lalonde_nsw_exp,ihdp
+n_treated,N1,185.0000,185.0000,185.0000,139.0000
+n_control,N0,2490.0000,15992.0000,260.0000,608.0000
+ratio_n1_n0,N1 / N0,0.0743,0.0116,0.7115,0.2286
+mean_abs_smd_before,mean |SMD| before adjustment,0.8602,0.8134,0.0701,0.0978
+max_abs_smd_before,max |SMD| before adjustment,1.7744,1.7464,0.1412,0.2816
+frac_treated_outside_support,share of treated outside the control support (logit e),0.1243,0.0000,0.0216,0.0360
+frac_control_e_lt_001,share of controls with e(X) < 0.01,0.7839,0.9070,0.0000,0.0016
+frac_treated_e_gt_099,share of treated with e(X) > 0.99,0.0000,0.0000,0.0000,0.0000
+overlap_coef,overlap coefficient of logit-e densities (1 = identical),0.1197,0.1669,0.6899,0.5949
+bhattacharyya,Bhattacharyya distance of logit-e densities (0 = identical),1.3025,1.1204,0.1347,0.1910
+ess_control_ipw,ESS of controls after normalised logistic IPW (untrimmed),42.6376,418.0069,217.6829,306.2623
+ess_control_ipw_rel,ESS of controls / N0,0.0171,0.0261,0.8372,0.5037
+ess_control_per_treated,ESS of controls / N1 (< 1: fewer usable controls than treated units),0.2305,2.2595,1.1767,2.2033
+max_control_weight_share,largest control weight / sum of control weights,0.0585,0.0051,0.0097,0.0097
+auc_lr,AUC of the logistic propensity model,0.9773,0.9709,0.6138,0.7431
