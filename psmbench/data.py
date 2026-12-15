@@ -36,11 +36,18 @@ _LALONDE_FILES = {
 
 
 def list_datasets() -> List[str]:
-    return list(_LALONDE_FILES) + ["ihdp"]
+    return list(_LALONDE_FILES) + ["ihdp", "acic2016"]
 
 
-def load_dataset(name: str, rep: Optional[int] = None, data_dir: Path = DATA_DIR):
-    """Return (df, spec). For ihdp the replication number 1..100 is required."""
+def load_dataset(name: str, rep: Optional[int] = None, data_dir: Path = DATA_DIR,
+                 setting: Optional[int] = None):
+    """Return (df, spec). For ihdp the replication number 1..100 is required;
+    for acic2016 both the setting (1..77) and the replication (1..100) are required
+    (files produced by data/acic2016/export_acic2016.R)."""
+    if name == "acic2016":
+        if rep is None or setting is None:
+            raise ValueError("for acic2016 pass setting=1..77 and rep=1..100")
+        return _load_acic2016(setting, rep, data_dir)
     if name in _LALONDE_FILES:
         df = pd.read_csv(data_dir / "lalonde" / _LALONDE_FILES[name])
         spec = DatasetSpec(
@@ -70,6 +77,37 @@ def load_dataset(name: str, rep: Optional[int] = None, data_dir: Path = DATA_DIR
         return df, spec
 
     raise ValueError(f"unknown dataset: {name}; available: {list_datasets()}")
+
+
+_ACIC_CACHE = {}
+
+
+def _load_acic2016(setting: int, rep: int, data_dir: Path):
+    """ACIC 2016 (Dorie et al. 2019): shared covariates + one simulation file per (setting, rep).
+
+    Covariates: the numeric design from export_acic2016.R (one-hot coded categoricals); columns with more than
+    ten distinct values are treated as continuous (second moments in entropy balancing, SMD denominator).
+    True ATT of the replication = mean(mu1 - mu0 | z = 1).
+    """
+    acic_dir = data_dir / "acic2016"
+    key = str(acic_dir)
+    if key not in _ACIC_CACHE:
+        X = pd.read_csv(acic_dir / "covariates.csv.gz")
+        cont = [c for c in X.columns if X[c].nunique() > 10]
+        _ACIC_CACHE[key] = (X, cont)
+    X, cont = _ACIC_CACHE[key]
+    sim_path = acic_dir / "sims" / f"s{setting:02d}_r{rep:03d}.csv.gz"
+    if not sim_path.exists():
+        raise FileNotFoundError(f"{sim_path} is missing: run Rscript data/acic2016/export_acic2016.R "
+                                f"--settings {setting} --reps {rep}")
+    sim = pd.read_csv(sim_path)
+    df = pd.concat([sim.rename(columns={"z": "treat"}), X], axis=1)
+    true_att = float((df["mu1"] - df["mu0"])[df["treat"] == 1].mean())
+    spec = DatasetSpec(
+        name=f"acic2016_s{setting:02d}", treatment="treat", outcome="y",
+        covariates=list(X.columns), continuous=cont, true_att=true_att, rep=rep,
+    )
+    return df, spec
 
 
 _IHDP_CACHE = {}
